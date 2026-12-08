@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendador de libros Gutenberg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <header class="presentacion">
+            <p class="proyecto">Proyecto PySpark</p>
+            <div class="titulo">
+                <h1 class="titulo1">Recomendador de libros</h1>
+                <span class="titulo2">Gutenberg</span>
+            </div>
+        </header>
+
+        <section class="buttons-container">
+
+            <article class="descarga">
+                <h2 class="btn-titulo">Descargar libros</h2>
+                <p class="btn-descripcion">Descarga en formato txt los primeros n libros del top 100 de Project Gutenberg.</p>
+                <div class="botones">
+                    <div class="eleccion">
+                        <label for="cantidad" class="descripcion-eleccion">Cantidad (1-100)</label>
+                        <input type="number" id="cantidad" min="1" max="100">
+                    </div>
+                    <button class="btn" id="btn-descargar">Descargar libros</button>
+                </div>
+                <p class="estado" id="estado-descarga"></p>
+            </article>
+
+            <article class="calcular">
+                <h2 class="btn-titulo">Calcular matriz de similitudes</h2>
+                <p class="btn-descripcion">Con PySpark: limpieza, TF-IDF, vectores de pesos y matriz de similitud guardados en disco.</p>
+                <div class="botones">
+                    <button class="btn" id="btn-calcular">Calcular matriz</button>
+                </div>
+                <p class="estado" id="estado-calculo"></p>
+            </article>
+
+            <article class="describir">
+                <h2 class="btn-titulo">Describir un libro</h2>
+                <p class="btn-descripcion">Palabras más representativas según su peso TF-IDF.</p>
+                <div class="botones">
+                    <div class="eleccion">
+                        <label for="libro-describir" class="descripcion-eleccion">Libro</label>
+                        <select id="libro-describir"></select>
+                    </div>
+                    <div class="eleccion">
+                        <label for="num-palabras" class="descripcion-eleccion">Palabras</label>
+                        <input type="number" id="num-palabras" min="1">
+                    </div>
+                    <button class="btn" id="btn-describir">Describir</button>
+                </div>
+                <ol class="resultados" id="resultado-describir"></ol>
+            </article>
+
+            <article class="recomendar">
+                <h2 class="btn-titulo">Recomendar libros</h2>
+                <p class="btn-descripcion">Los libros más parecidos al que te gusta, según la matriz de similitudes.</p>
+                <div class="botones">
+                    <div class="eleccion">
+                        <label for="libro-gusta" class="descripcion-eleccion">Me gusta</label>
+                        <select id="libro-gusta"></select>
+                    </div>
+                    <div class="eleccion">
+                        <label for="num-recomendaciones" class="descripcion-eleccion">Recomendaciones</label>
+                        <input type="number" id="num-recomendaciones" min="1">
+                    </div>
+                    <button class="btn" id="btn-recomendar">Recomendar</button>
+                </div>
+                <ol class="resultados" id="resultado-recomendar"></ol>
+            </article>
+
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-escuela">
+            <p>Universidad Autónoma de Sinaloa</p>
+            <p>Facultad de Informática de Culiacán</p>
+        </div>
+        <div class="footer-integrantes">
+            <h3>Integrantes:</h3>
+            <ul>
+                <li>Barrera Rodriguez Leslie Mayram</li>
+                <li>Astorga Mejia Jose Angel</li>
+                <li>Tizoc Lopez Jenifer Guadalupe</li>
+                <li>Sánches Jiménez Edgar</li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+
+</html>
