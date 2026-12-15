@@ -56,9 +56,11 @@ btnDescargar.onclick = () =>
 
 async function cargarLibros() {
     const libros = await (await fetch("/api/libros")).json();
-    const sel = document.getElementById("libro-describir");
-    sel.innerHTML = "";
-    libros.forEach((l) => sel.add(new Option(l, l)));
+    for (const id of ["libro-describir", "libro-gusta"]) {
+        const sel = document.getElementById(id);
+        sel.innerHTML = "";
+        libros.forEach((l) => sel.add(new Option(l, l)));
+    }
 }
 
 /* calcula el peso TF-IDF*/
