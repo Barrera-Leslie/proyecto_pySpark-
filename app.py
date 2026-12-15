@@ -26,7 +26,7 @@ def descargar():
 
     try:
         bajados = descarga.descargar_libros(n)
-    except Exception as e:
+    except Exception:
         app.logger.exception("Error al descargar")
         return jsonify(
             error="No se pudieron descargar los libros. Revisa tu conexión a internet e intenta de nuevo."
@@ -41,7 +41,7 @@ def calcular():
         total = spark_calc.calcular()
     except ValueError as e:
         return jsonify(error=str(e)), 400
-    except Exception as e:
+    except Exception:
         app.logger.exception("Error al calcular")
         return jsonify(
             error="No se pudo calcular la matriz. Revisa la terminal para ver el detalle del error."
