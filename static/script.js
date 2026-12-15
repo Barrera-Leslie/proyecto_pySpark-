@@ -91,4 +91,23 @@ btnDescribir.onclick = async () => {
     btnDescribir.disabled = false;
 };
 
+const btnRecomendar = document.getElementById("btn-recomendar");
+
+btnRecomendar.onclick = async () => {
+    const libro = document.getElementById("libro-gusta").value;
+    const n = parseInt(document.getElementById("num-recomendaciones").value);
+    if (!libro || !n || n < 1) {
+        alert("Elige un libro y pon un numero mayor a 0");
+        return;
+    }
+    btnRecomendar.disabled = true;
+    try {
+        const r = await post("/api/recomendar", { libro, n });
+        llenarLista(document.getElementById("resultado-recomendar"), r.resultado);
+    } catch (e) {
+        alert(e.message);
+    }
+    btnRecomendar.disabled = false;
+};
+
 cargarLibros();
