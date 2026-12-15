@@ -1,5 +1,7 @@
 from flask import Flask, jsonify, request, send_from_directory
 import descarga
+import consultas
+import spark_calc
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 
@@ -21,6 +23,31 @@ def descargar():
         return jsonify(error="No se pudieron descargar los libros. Revisa tu internet."), 500
     return jsonify(total=len(bajados), libros=bajados)
 
+@app.route("/api/libros")
+def libros():
+    return jsonify(consultas.listar_libros())
+
+
+@app.route("/api/calcular", methods=["POST"])
+def calcular():
+    try:
+        total = spark_calc.calcular()
+    except ValueError as e:
+        return jsonify(error=str(e)), 400
+    except Exception:
+        app.logger.exception("Error al calcular")
+        return jsonify(error="No se pudo calcular. Revisa la terminal."), 500
+    return jsonify(total=total)
+
+
+@app.route("/api/describir", methods=["POST"])
+def describir():
+    datos = request.json
+    try:
+        palabras = consultas.describir(datos["libro"], int(datos["n"]))
+    except ValueError as e:
+        return jsonify(error=str(e)), 400
+    return jsonify(resultado=palabras)
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)

@@ -51,5 +51,44 @@ btnDescargar.onclick = () =>
         const r = await post("/api/descargar", { cantidad: n });
         mensaje(estadoDescarga, `Se descargaron ${r.total} libros`);
         llenarLista(document.getElementById("resultado-descarga"), r.libros);
-       
+       await cargarLibros();
     });
+
+async function cargarLibros() {
+    const libros = await (await fetch("/api/libros")).json();
+    const sel = document.getElementById("libro-describir");
+    sel.innerHTML = "";
+    libros.forEach((l) => sel.add(new Option(l, l)));
+}
+
+/* calcula el peso TF-IDF*/
+const btnCalcular = document.getElementById("btn-calcular");
+const estadoCalculo = document.getElementById("estado-calculo");
+
+btnCalcular.onclick = () =>
+    accion(btnCalcular, estadoCalculo, async () => {
+        mensaje(estadoCalculo, "Calculando con PySpark...");
+        const r = await post("/api/calcular");
+        mensaje(estadoCalculo, `Listo, matriz de ${r.total} x ${r.total} guardada`);
+    });
+
+const btnDescribir = document.getElementById("btn-describir");
+
+btnDescribir.onclick = async () => {
+    const libro = document.getElementById("libro-describir").value;
+    const n = parseInt(document.getElementById("num-palabras").value);
+    if (!libro || !n || n < 1) {
+        alert("Elige un libro y pon un numero mayor a 0");
+        return;
+    }
+    btnDescribir.disabled = true;
+    try {
+        const r = await post("/api/describir", { libro, n });
+        llenarLista(document.getElementById("resultado-describir"), r.resultado);
+    } catch (e) {
+        alert(e.message);
+    }
+    btnDescribir.disabled = false;
+};
+
+cargarLibros();
